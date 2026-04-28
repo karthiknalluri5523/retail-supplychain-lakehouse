@@ -10,8 +10,10 @@ ALLOWED_TABLES = {"gold_daily_demand", "gold_stock_status", "gold_supplier_lead_
 # Kept as a no-op stub so the repo runs without secrets.
 _SAMPLE_DATA = {
     "gold_stock_status": [
-        {"store_id": "DFW01", "sku": "SKU-100", "on_hand": 12, "reorder_point": 25, "status": "low"},
-        {"store_id": "DFW01", "sku": "SKU-200", "on_hand": 80, "reorder_point": 30, "status": "ok"},
+        {"store_id": "DFW01", "sku": "SKU-100",
+         "on_hand": 12, "reorder_point": 25, "status": "low"},
+        {"store_id": "DFW01", "sku": "SKU-200",
+         "on_hand": 80, "reorder_point": 30, "status": "ok"},
     ]
 }
 
