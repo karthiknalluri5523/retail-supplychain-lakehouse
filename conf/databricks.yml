@@ -1,0 +1,46 @@
+# Databricks Asset Bundle.
+# `databricks bundle deploy --target dev`
+
+bundle:
+  name: retail-supplychain-lakehouse
+
+variables:
+  catalog: { default: retail }
+  schema:  { default: lakehouse }
+
+resources:
+  jobs:
+    bronze_ingest:
+      name: "[bronze] auto-loader ingest"
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_ingest.py
+          job_cluster_key: small
+
+    forecast_train:
+      name: "[ml] forecast training"
+      tasks:
+        - task_key: train
+          notebook_task:
+            notebook_path: ../notebooks/04_forecast_train.py
+          job_cluster_key: medium
+
+      job_clusters:
+        - job_cluster_key: small
+          new_cluster:
+            spark_version: "14.3.x-scala2.12"
+            node_type_id: "Standard_DS3_v2"
+            num_workers: 2
+        - job_cluster_key: medium
+          new_cluster:
+            spark_version: "14.3.x-scala2.12"
+            node_type_id: "Standard_DS4_v2"
+            num_workers: 4
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
